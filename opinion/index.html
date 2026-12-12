@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Su opinión · Dr. Ricardo Celle · Barcelona</title>
+<meta name="description" content="Cuéntenos cómo ha sido su experiencia con el Dr. Ricardo Celle. 1 minuto.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B0B0A">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bk:#0B0B0A;--iv:#FBFAF7;--pa:#EFE9DD;--mu:#A99F8D;--g:#B89B5E;--g2:#D9BC7A;--line:#2A2722;--card:#141412;--red:#E07A6A}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bk);color:var(--pa);font:400 16px/1.55 Jost,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:600px;margin:0 auto;padding:26px 18px 60px;min-height:100dvh}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sig{font:600 22px "Bodoni Moda",serif;color:var(--iv)}.sig i{color:var(--g2);font-weight:500}
+select.lang{background:transparent;color:var(--mu);border:1px solid var(--line);border-radius:20px;padding:6px 10px;font:inherit;font-size:13px}
+.caps{letter-spacing:.32em;font-size:11px;color:var(--g);font-weight:500;text-transform:uppercase;margin-top:6px}
+h1{font:600 clamp(32px,8.5vw,46px)/1.08 "Bodoni Moda",serif;color:var(--iv);margin:30px 0 6px}
+h1 i{display:block;color:var(--g2);font-weight:500}
+.lead{color:var(--mu);margin:8px 0 22px}
+.stars{display:flex;gap:6px;justify-content:center;margin:8px 0 4px}
+.stars button{background:none;border:0;font-size:46px;line-height:1;color:#3A352D;cursor:pointer;padding:2px;transition:transform .12s,color .12s}
+.stars button.on{color:var(--g2)}.stars button:active{transform:scale(.9)}
+.slabel{text-align:center;color:var(--mu);font-size:14px;min-height:22px}
+label.f{display:block;color:var(--mu);font-size:13px;letter-spacing:.06em;margin:18px 0 6px}
+.in,select.in,textarea.in{width:100%;background:var(--card);color:var(--iv);border:1px solid var(--line);border-radius:12px;padding:13px 14px;font:inherit;font-size:16px;outline:none}
+.in:focus{border-color:var(--g)}
+textarea.in{min-height:130px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--pa);border-radius:20px;padding:8px 13px;font:inherit;font-size:14px;cursor:pointer}
+.chip.on{border-color:var(--g);color:var(--g2)}
+.check{display:flex;gap:10px;align-items:flex-start;margin:14px 0;font-size:14px;color:var(--pa)}
+.check input{margin-top:3px;width:20px;height:20px;accent-color:var(--g);flex:none}
+.btn{display:block;width:100%;text-align:center;text-decoration:none;border-radius:30px;padding:15px 18px;font:500 16px Jost,sans-serif;letter-spacing:.04em;cursor:pointer;border:1px solid var(--g);background:transparent;color:var(--g2);margin-top:12px}
+.btn.gold{background:linear-gradient(180deg,#D9BC7A,#B89B5E);color:#0B0B0A;border:0}
+.btn:disabled{opacity:.6}
+.err{color:var(--red);font-size:14px;min-height:20px;margin-top:8px}
+details{margin-top:16px;color:var(--mu);font-size:13px}summary{cursor:pointer;color:var(--g)}
+.hidden{display:none}
+.done{text-align:center;padding-top:30px}
+.done .big{font:500 64px "Bodoni Moda",serif;color:var(--g2)}
+.foot{margin-top:40px;text-align:center;color:var(--mu);font-size:12px}
+.hp{position:absolute;left:-5000px;width:1px;height:1px;overflow:hidden}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><div><div class="sig">Dr. Ricardo <i>Celle</i></div><div class="caps" data-t="brand"></div></div>
+    <select class="lang" id="lang" aria-label="Idioma"><option value="es">ES</option><option value="en">EN</option><option value="pt">PT</option><option value="ru">RU</option><option value="it">IT</option><option value="fr">FR</option><option value="de">DE</option></select></div>
+
+  <form id="f" novalidate>
+    <h1><span data-t="h1a"></span><i data-t="h1b"></i></h1>
+    <p class="lead" data-t="lead"></p>
+    <div class="stars" id="stars" role="radiogroup"></div>
+    <div class="slabel" id="slabel"></div>
+    <label class="f" data-t="treat"></label>
+    <div class="chips" id="treats"></div>
+    <label class="f" for="text" data-t="textL"></label>
+    <textarea class="in" id="text" maxlength="1500" required></textarea>
+    <label class="f" for="name" data-t="nameL"></label>
+    <input class="in" id="name" maxlength="80" autocomplete="name">
+    <label class="f" for="show" data-t="showL"></label>
+    <select class="in" id="show"><option value="inicial" data-t="show1"></option><option value="nombre" data-t="show0"></option><option value="iniciales" data-t="show2"></option><option value="anonimo" data-t="show3"></option></select>
+    <label class="f" for="contact" data-t="contactL"></label>
+    <input class="in" id="contact" maxlength="120" autocomplete="email">
+    <div class="hp" aria-hidden="true"><input id="website" tabindex="-1" autocomplete="off"></div>
+    <label class="check"><input type="checkbox" id="pub"><span data-t="pub"></span></label>
+    <label class="check"><input type="checkbox" id="priv"><span data-t="priv"></span></label>
+    <details><summary data-t="privT"></summary><p data-t="privTxt"></p></details>
+    <div class="err" id="err"></div>
+    <button class="btn gold" id="send" type="submit" data-t="send"></button>
+  </form>
+
+  <section id="ok" class="done hidden">
+    <div class="big">✓</div>
+    <h1 style="margin-top:6px"><span data-t="thx1"></span><i data-t="thx2"></i></h1>
+    <p class="lead" data-t="thxTxt"></p>
+    <a class="btn gold hidden" id="google" target="_blank" rel="noopener" data-t="google"></a>
+    <a class="btn" href="https://www.instagram.com/dr.ricardocelle/" target="_blank" rel="noopener">Instagram · @dr.ricardocelle</a>
+    <a class="btn" href="https://www.ricardocelle.com/" data-t="web"></a>
+  </section>
+  <p class="foot">Dr. Ricardo Enrique Nieto Celle · COMB 67782 · Barcelona</p>
+</main>
+<script>
+(() => {
+  const API = /ricardocelle-crm\.pages\.dev$/.test(location.hostname) ? '' : 'https://ricardocelle-crm.pages.dev';
+  const T = {
+    es: { brand: 'Medicina estética · Cirugía capilar', h1a: '¿Cómo ha sido', h1b: 'su experiencia?', lead: 'Su opinión, buena o mala, nos ayuda a mejorar. Solo 1 minuto.', stars: ['Muy mala', 'Mala', 'Regular', 'Buena', 'Excelente'], treat: 'Tratamiento', treats: { facial: 'Estética facial', corporal: 'Estética corporal', capilar: 'Tratamiento capilar', cirugia: 'Cirugía capilar FUE/DHI', online: 'Consulta online', otro: 'Otro' }, textL: 'Su opinión', textPh: 'Cuéntenos cómo fue la atención, el trato y el resultado…', nameL: 'Nombre (opcional)', showL: 'Si se publica, mostrar como', show0: 'Nombre completo', show1: 'Nombre e inicial (Ana G.)', show2: 'Solo iniciales (A. G.)', show3: 'Anónimo («Paciente»)', contactL: 'Email o teléfono (opcional, solo si quiere que le contactemos)', pub: 'Autorizo al Dr. Ricardo Celle a publicar mi opinión (texto, estrellas y el nombre elegido) en su web y redes sociales, incluido Instagram. Puedo retirar este permiso cuando quiera.', priv: 'He leído la información de privacidad y acepto que se traten mis datos para gestionar mi opinión.', privT: 'Información de privacidad', privTxt: 'Responsable: Ricardo Enrique Nieto Celle, médico (COMB 67782), Barcelona. Finalidad: recoger y gestionar su opinión y, solo si lo autoriza, publicarla. Base legal: su consentimiento, que puede retirar en cualquier momento. No se cede a terceros salvo a los proveedores técnicos necesarios. Se conserva mientras no pida su supresión. Derechos (acceso, rectificación, supresión, oposición, retirada del consentimiento): ricardocellemd@gmail.com. Puede reclamar ante la AEPD (aepd.es).', send: 'Enviar opinión', need: 'Elija las estrellas y escriba su opinión.', needPriv: 'Debe aceptar la información de privacidad.', fail: 'No se pudo enviar ahora. Inténtelo de nuevo en unos minutos o escríbanos por WhatsApp.', rate: 'Ya hemos recibido sus opiniones. ¡Gracias!', thx1: 'Gracias', thx2: 'por su opinión', thxTxt: 'El Dr. Celle la leerá personalmente. Si lo desea, puede dejar también su reseña en Google: ayuda a otros pacientes a encontrarnos.', google: 'Dejar también una reseña en Google', web: 'Volver a ricardocelle.com' },
+    en: { brand: 'Aesthetic medicine · Hair surgery', h1a: 'How was', h1b: 'your experience?', lead: 'Your feedback, good or bad, helps us improve. Just 1 minute.', stars: ['Very poor', 'Poor', 'Average', 'Good', 'Excellent'], treat: 'Treatment', treats: { facial: 'Facial aesthetics', corporal: 'Body aesthetics', capilar: 'Hair treatment', cirugia: 'FUE/DHI hair surgery', online: 'Online consultation', otro: 'Other' }, textL: 'Your review', textPh: 'Tell us about the care, the attention and the result…', nameL: 'Name (optional)', showL: 'If published, show as', show0: 'Full name', show1: 'Name and initial (Anna G.)', show2: 'Initials only (A. G.)', show3: 'Anonymous ("Patient")', contactL: 'Email or phone (optional, only if you want us to contact you)', pub: 'I authorise Dr. Ricardo Celle to publish my review (text, stars and the chosen name) on his website and social media, including Instagram. I can withdraw this permission at any time.', priv: 'I have read the privacy information and agree to my data being processed to manage my review.', privT: 'Privacy information', privTxt: 'Controller: Ricardo Enrique Nieto Celle, physician (COMB 67782), Barcelona. Purpose: to collect and manage your review and, only if you authorise it, publish it. Legal basis: your consent, which you can withdraw at any time. Not shared with third parties except necessary technical providers. Kept until you ask for deletion. Rights (access, rectification, erasure, objection, withdrawal of consent): ricardocellemd@gmail.com. You may complain to the Spanish DPA (aepd.es).', send: 'Send review', need: 'Choose the stars and write your review.', needPriv: 'Please accept the privacy information.', fail: 'Could not send right now. Please try again in a few minutes or message us on WhatsApp.', rate: 'We have already received your reviews. Thank you!', thx1: 'Thank you', thx2: 'for your review', thxTxt: 'Dr. Celle will read it personally. If you like, you can also leave a Google review: it helps other patients find us.', google: 'Also leave a Google review', web: 'Back to ricardocelle.com' },
+    pt: { brand: 'Medicina estética · Cirurgia capilar', h1a: 'Como foi', h1b: 'a sua experiência?', lead: 'A sua opinião, boa ou má, ajuda-nos a melhorar. Só 1 minuto.', stars: ['Muito má', 'Má', 'Regular', 'Boa', 'Excelente'], treat: 'Tratamento', treats: { facial: 'Estética facial', corporal: 'Estética corporal', capilar: 'Tratamento capilar', cirugia: 'Cirurgia capilar FUE/DHI', online: 'Consulta online', otro: 'Outro' }, textL: 'A sua opinião', textPh: 'Conte-nos como foi o atendimento, o trato e o resultado…', nameL: 'Nome (opcional)', showL: 'Se for publicada, mostrar como', show0: 'Nome completo', show1: 'Nome e inicial (Ana G.)', show2: 'Só iniciais (A. G.)', show3: 'Anónimo («Paciente»)', contactL: 'Email ou telefone (opcional, só se quiser que o contactemos)', pub: 'Autorizo o Dr. Ricardo Celle a publicar a minha opinião (texto, estrelas e o nome escolhido) no seu site e redes sociais, incluindo o Instagram. Posso retirar esta autorização quando quiser.', priv: 'Li a informação de privacidade e aceito o tratamento dos meus dados para gerir a minha opinião.', privT: 'Informação de privacidade', privTxt: 'Responsável: Ricardo Enrique Nieto Celle, médico (COMB 67782), Barcelona. Finalidade: recolher e gerir a sua opinião e, só se autorizar, publicá-la. Base legal: o seu consentimento, que pode retirar a qualquer momento. Não é cedida a terceiros, salvo fornecedores técnicos necessários. Conservada até pedir a eliminação. Direitos: ricardocellemd@gmail.com. Pode reclamar junto da AEPD (aepd.es).', send: 'Enviar opinião', need: 'Escolha as estrelas e escreva a sua opinião.', needPriv: 'Deve aceitar a informação de privacidade.', fail: 'Não foi possível enviar agora. Tente novamente em alguns minutos ou escreva-nos por WhatsApp.', rate: 'Já recebemos as suas opiniões. Obrigado!', thx1: 'Obrigado', thx2: 'pela sua opinião', thxTxt: 'O Dr. Celle vai lê-la pessoalmente. Se quiser, pode deixar também a sua avaliação no Google: ajuda outros pacientes a encontrar-nos.', google: 'Deixar também uma avaliação no Google', web: 'Voltar a ricardocelle.com' },
+    ru: { brand: 'Эстетическая медицина · Пересадка волос', h1a: 'Как прошёл', h1b: 'ваш визит?', lead: 'Ваш отзыв — хороший или плохой — помогает нам стать лучше. Всего 1 минута.', stars: ['Очень плохо', 'Плохо', 'Средне', 'Хорошо', 'Отлично'], treat: 'Процедура', treats: { facial: 'Эстетика лица', corporal: 'Эстетика тела', capilar: 'Лечение волос', cirugia: 'Пересадка волос FUE/DHI', online: 'Онлайн-консультация', otro: 'Другое' }, textL: 'Ваш отзыв', textPh: 'Расскажите о приёме, отношении и результате…', nameL: 'Имя (необязательно)', showL: 'При публикации показывать как', show0: 'Полное имя', show1: 'Имя и инициал (Анна Г.)', show2: 'Только инициалы (А. Г.)', show3: 'Анонимно («Пациент»)', contactL: 'Email или телефон (необязательно, если хотите, чтобы мы связались с вами)', pub: 'Я разрешаю доктору Рикардо Селле публиковать мой отзыв (текст, звёзды и выбранное имя) на его сайте и в соцсетях, включая Instagram. Я могу отозвать это разрешение в любое время.', priv: 'Я ознакомился(-ась) с информацией о конфиденциальности и согласен(-на) на обработку моих данных для работы с отзывом.', privT: 'Конфиденциальность', privTxt: 'Ответственный: Рикардо Энрике Ньето Селле, врач (COMB 67782), Барселона. Цель: получить и обработать ваш отзыв и, только с вашего разрешения, опубликовать его. Основание: ваше согласие, которое можно отозвать в любой момент. Данные не передаются третьим лицам, кроме необходимых технических поставщиков. Хранятся, пока вы не попросите удалить. Права: ricardocellemd@gmail.com. Жалоба — в AEPD (aepd.es).', send: 'Отправить отзыв', need: 'Выберите звёзды и напишите отзыв.', needPriv: 'Нужно принять информацию о конфиденциальности.', fail: 'Сейчас не удалось отправить. Попробуйте через несколько минут или напишите нам в WhatsApp.', rate: 'Мы уже получили ваши отзывы. Спасибо!', thx1: 'Спасибо', thx2: 'за ваш отзыв', thxTxt: 'Доктор Селле прочитает его лично. Если хотите, оставьте также отзыв в Google — это помогает другим пациентам найти нас.', google: 'Оставить отзыв и в Google', web: 'Вернуться на ricardocelle.com' },
+    it: { brand: 'Medicina estetica · Chirurgia dei capelli', h1a: 'Com’è stata', h1b: 'la sua esperienza?', lead: 'La sua opinione, buona o cattiva, ci aiuta a migliorare. Solo 1 minuto.', stars: ['Pessima', 'Scarsa', 'Nella media', 'Buona', 'Eccellente'], treat: 'Trattamento', treats: { facial: 'Estetica del viso', corporal: 'Estetica del corpo', capilar: 'Trattamento capelli', cirugia: 'Chirurgia capelli FUE/DHI', online: 'Consulto online', otro: 'Altro' }, textL: 'La sua opinione', textPh: 'Ci racconti l’assistenza, l’attenzione e il risultato…', nameL: 'Nome (facoltativo)', showL: 'Se pubblicata, mostrare come', show0: 'Nome completo', show1: 'Nome e iniziale (Anna G.)', show2: 'Solo iniziali (A. G.)', show3: 'Anonimo («Paziente»)', contactL: 'Email o telefono (facoltativo, solo se desidera essere ricontattato)', pub: 'Autorizzo il Dr. Ricardo Celle a pubblicare la mia opinione (testo, stelle e nome scelto) sul suo sito e sui social, Instagram incluso. Posso revocare il permesso in qualsiasi momento.', priv: 'Ho letto l’informativa privacy e acconsento al trattamento dei miei dati per gestire la mia opinione.', privT: 'Informativa privacy', privTxt: 'Titolare: Ricardo Enrique Nieto Celle, medico (COMB 67782), Barcellona. Finalità: raccogliere e gestire la sua opinione e, solo se autorizzato, pubblicarla. Base giuridica: il suo consenso, revocabile in qualsiasi momento. Nessuna cessione a terzi salvo fornitori tecnici necessari. Conservata finché non ne chiede la cancellazione. Diritti: ricardocellemd@gmail.com. Reclamo all’AEPD (aepd.es).', send: 'Invia opinione', need: 'Scelga le stelle e scriva la sua opinione.', needPriv: 'Deve accettare l’informativa privacy.', fail: 'Invio non riuscito. Riprovi tra qualche minuto o ci scriva su WhatsApp.', rate: 'Abbiamo già ricevuto le sue opinioni. Grazie!', thx1: 'Grazie', thx2: 'per la sua opinione', thxTxt: 'Il Dr. Celle la leggerà personalmente. Se vuole, può lasciare anche una recensione su Google: aiuta altri pazienti a trovarci.', google: 'Lasciare anche una recensione su Google', web: 'Torna a ricardocelle.com' },
+    fr: { brand: 'Médecine esthétique · Chirurgie capillaire', h1a: 'Comment s’est passée', h1b: 'votre expérience ?', lead: 'Votre avis, bon ou mauvais, nous aide à progresser. 1 minute seulement.', stars: ['Très mauvaise', 'Mauvaise', 'Moyenne', 'Bonne', 'Excellente'], treat: 'Traitement', treats: { facial: 'Esthétique du visage', corporal: 'Esthétique du corps', capilar: 'Traitement capillaire', cirugia: 'Chirurgie capillaire FUE/DHI', online: 'Consultation en ligne', otro: 'Autre' }, textL: 'Votre avis', textPh: 'Parlez-nous de l’accueil, de l’écoute et du résultat…', nameL: 'Nom (facultatif)', showL: 'En cas de publication, afficher', show0: 'Nom complet', show1: 'Prénom et initiale (Anne G.)', show2: 'Initiales seulement (A. G.)', show3: 'Anonyme (« Patient »)', contactL: 'Email ou téléphone (facultatif, si vous souhaitez être recontacté)', pub: 'J’autorise le Dr Ricardo Celle à publier mon avis (texte, étoiles et nom choisi) sur son site et ses réseaux sociaux, y compris Instagram. Je peux retirer cette autorisation à tout moment.', priv: 'J’ai lu les informations de confidentialité et j’accepte le traitement de mes données pour gérer mon avis.', privT: 'Confidentialité', privTxt: 'Responsable : Ricardo Enrique Nieto Celle, médecin (COMB 67782), Barcelone. Finalité : recueillir et gérer votre avis et, seulement si vous l’autorisez, le publier. Base légale : votre consentement, révocable à tout moment. Aucune cession à des tiers, sauf prestataires techniques nécessaires. Conservé jusqu’à votre demande de suppression. Droits : ricardocellemd@gmail.com. Réclamation auprès de l’AEPD (aepd.es).', send: 'Envoyer mon avis', need: 'Choisissez les étoiles et écrivez votre avis.', needPriv: 'Veuillez accepter les informations de confidentialité.', fail: 'Envoi impossible pour le moment. Réessayez dans quelques minutes ou écrivez-nous sur WhatsApp.', rate: 'Nous avons déjà reçu vos avis. Merci !', thx1: 'Merci', thx2: 'pour votre avis', thxTxt: 'Le Dr Celle le lira personnellement. Si vous le souhaitez, laissez aussi un avis Google : cela aide d’autres patients à nous trouver.', google: 'Laisser aussi un avis Google', web: 'Retour à ricardocelle.com' },
+    de: { brand: 'Ästhetische Medizin · Haarchirurgie', h1a: 'Wie war', h1b: 'Ihre Erfahrung?', lead: 'Ihre Meinung, ob gut oder schlecht, hilft uns, besser zu werden. Nur 1 Minute.', stars: ['Sehr schlecht', 'Schlecht', 'Mittel', 'Gut', 'Ausgezeichnet'], treat: 'Behandlung', treats: { facial: 'Gesichtsästhetik', corporal: 'Körperästhetik', capilar: 'Haarbehandlung', cirugia: 'Haartransplantation FUE/DHI', online: 'Online-Sprechstunde', otro: 'Sonstiges' }, textL: 'Ihre Bewertung', textPh: 'Erzählen Sie uns von Betreuung, Umgang und Ergebnis…', nameL: 'Name (optional)', showL: 'Bei Veröffentlichung anzeigen als', show0: 'Vollständiger Name', show1: 'Vorname und Initiale (Anna G.)', show2: 'Nur Initialen (A. G.)', show3: 'Anonym („Patient“)', contactL: 'E-Mail oder Telefon (optional, nur wenn wir Sie kontaktieren sollen)', pub: 'Ich erlaube Dr. Ricardo Celle, meine Bewertung (Text, Sterne und gewählter Name) auf seiner Website und in sozialen Netzwerken, einschließlich Instagram, zu veröffentlichen. Ich kann diese Erlaubnis jederzeit widerrufen.', priv: 'Ich habe die Datenschutzhinweise gelesen und willige in die Verarbeitung meiner Daten zur Bearbeitung meiner Bewertung ein.', privT: 'Datenschutzhinweise', privTxt: 'Verantwortlicher: Ricardo Enrique Nieto Celle, Arzt (COMB 67782), Barcelona. Zweck: Ihre Bewertung entgegennehmen und bearbeiten und, nur mit Ihrer Erlaubnis, veröffentlichen. Rechtsgrundlage: Ihre Einwilligung, jederzeit widerrufbar. Keine Weitergabe an Dritte außer notwendigen technischen Dienstleistern. Aufbewahrung bis zu Ihrem Löschwunsch. Rechte: ricardocellemd@gmail.com. Beschwerde bei der AEPD (aepd.es).', send: 'Bewertung senden', need: 'Bitte Sterne wählen und Ihre Bewertung schreiben.', needPriv: 'Bitte akzeptieren Sie die Datenschutzhinweise.', fail: 'Senden gerade nicht möglich. Bitte in einigen Minuten erneut versuchen oder per WhatsApp schreiben.', rate: 'Wir haben Ihre Bewertungen bereits erhalten. Danke!', thx1: 'Vielen Dank', thx2: 'für Ihre Bewertung', thxTxt: 'Dr. Celle liest sie persönlich. Wenn Sie möchten, hinterlassen Sie auch eine Google-Bewertung: Sie hilft anderen Patienten, uns zu finden.', google: 'Auch bei Google bewerten', web: 'Zurück zu ricardocelle.com' },
+  };
+  const $ = (s) => document.querySelector(s);
+  const qs = new URLSearchParams(location.search);
+  let lang = qs.get('lang') || (navigator.language || 'es').slice(0, 2); if (!T[lang]) lang = 'es';
+  let stars = 0; let treat = ''; let googleUrl = '';
+  const paint = () => {
+    const t = T[lang]; document.documentElement.lang = lang; $('#lang').value = lang;
+    document.querySelectorAll('[data-t]').forEach((el) => { const v = t[el.dataset.t]; if (typeof v === 'string') el.textContent = v; });
+    $('#text').placeholder = t.textPh;
+    $('#stars').innerHTML = [1, 2, 3, 4, 5].map((n) => `<button type="button" role="radio" aria-checked="${n === stars}" aria-label="${n} – ${t.stars[n - 1]}" data-s="${n}" class="${n <= stars ? 'on' : ''}">★</button>`).join('');
+    $('#slabel').textContent = stars ? t.stars[stars - 1] : '';
+    $('#treats').innerHTML = Object.entries(t.treats).map(([k, v]) => `<button type="button" class="chip ${k === treat ? 'on' : ''}" data-tr="${k}">${v}</button>`).join('');
+    document.querySelectorAll('[data-s]').forEach((b) => { b.onclick = () => { stars = +b.dataset.s; paint(); }; });
+    document.querySelectorAll('[data-tr]').forEach((b) => { b.onclick = () => { treat = treat === b.dataset.tr ? '' : b.dataset.tr; paint(); }; });
+  };
+  $('#lang').onchange = (e) => { lang = e.target.value; paint(); };
+  if (['facial', 'corporal', 'capilar', 'cirugia', 'online', 'otro'].includes(qs.get('t'))) treat = qs.get('t');
+  paint();
+  fetch(`${API}/api/public/review-conf`).then((r) => r.json()).then((j) => { googleUrl = j.google_url || ''; }).catch(() => {});
+  const showDone = () => {
+    $('#f').classList.add('hidden'); $('#ok').classList.remove('hidden');
+    if (googleUrl) { const g = $('#google'); g.href = googleUrl; g.classList.remove('hidden'); }
+    window.scrollTo(0, 0);
+  };
+  $('#f').onsubmit = async (e) => {
+    e.preventDefault(); const t = T[lang]; $('#err').textContent = '';
+    const text = $('#text').value.trim();
+    if (!stars || text.length < 3) { $('#err').textContent = t.need; return; }
+    if (!$('#priv').checked) { $('#err').textContent = t.needPriv; return; }
+    const b = $('#send'); b.disabled = true;
+    try {
+      const r = await fetch(`${API}/api/public/review`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ lang, stars, treatment: treat || 'otro', text, name: $('#name').value.trim(), show_as: $('#show').value, contact: $('#contact').value.trim(), consent_publish: $('#pub').checked, privacy: true, website: $('#website').value, source: qs.get('src') || 'qr' }) });
+      const j = await r.json().catch(() => ({}));
+      if (r.status === 429) { $('#err').textContent = t.rate; b.disabled = false; return; }
+      if (!r.ok || !j.ok) throw new Error(j.error || 'fail');
+      if (j.google_url) googleUrl = j.google_url;
+      showDone();
+    } catch {
+      $('#err').innerHTML = `${t.fail} <a style="color:#D9BC7A" href="https://wa.me/34685921660?text=${encodeURIComponent(`${'★'.repeat(stars)} ${text}`)}" target="_blank" rel="noopener">WhatsApp</a>`;
+      b.disabled = false;
+    }
+  };
+})();
+</script>
+</body>
+</html>
