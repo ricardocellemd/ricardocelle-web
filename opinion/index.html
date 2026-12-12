@@ -40,14 +40,25 @@ textarea.in{min-height:130px;resize:vertical}
 .err{color:var(--red);font-size:14px;min-height:20px;margin-top:8px}
 details{margin-top:16px;color:var(--mu);font-size:13px}summary{cursor:pointer;color:var(--g)}
 .hidden{display:none}
-.langs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 10px}
-.world{display:flex;align-items:center;gap:8px;max-width:420px;margin:0 auto 22px;border:1px solid var(--g);border-radius:24px;padding:4px 6px 4px 14px;background:var(--card)}
-.world select{flex:1;background:transparent;color:var(--iv);border:0;font:inherit;font-size:15px;padding:8px 4px;outline:none}
-.world select option{background:#141412;color:#FBFAF7}
+.lbar{display:flex;justify-content:flex-end;margin:0 0 14px}
+.lbtn{border:1px solid var(--g);background:var(--card);color:var(--iv);border-radius:22px;padding:9px 16px;font:inherit;font-size:15px;cursor:pointer;letter-spacing:.04em}
+.lbtn b{color:var(--g2);font-weight:500}
+.lmodal{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:50;display:flex;align-items:flex-start;justify-content:center;padding:max(16px,env(safe-area-inset-top)) 12px 12px}
+.lmodal.hidden{display:none}
+.lbox{width:100%;max-width:520px;max-height:88dvh;background:#121210;border:1px solid var(--g);border-radius:18px;display:flex;flex-direction:column;overflow:hidden}
+.lhead{display:flex;gap:8px;padding:12px;border-bottom:1px solid var(--line)}
+.lhead input{flex:1;background:var(--card);color:var(--iv);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;font-size:16px;outline:none}
+.lhead input:focus{border-color:var(--g)}
+.lhead button{background:none;border:0;color:var(--mu);font-size:20px;cursor:pointer;padding:0 8px}
+.llist{overflow-y:auto;-webkit-overflow-scrolling:touch}
+.llist button{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #1e1c18;color:var(--pa);padding:13px 16px;font:inherit;font-size:16px;cursor:pointer}
+.llist button:hover,.llist button.on{background:#1a1813}
+.llist button.on{color:var(--g2)}
+.llist small{color:var(--mu);font-size:12px;margin-left:10px;text-align:right}
+.llist .sep{padding:8px 16px;color:var(--g);font-size:11px;letter-spacing:.2em;text-transform:uppercase}
 .goog-te-banner-frame,.skiptranslate iframe,#goog-gt-tt,.goog-te-balloon-frame{display:none!important}body{top:0!important}
 font[style]{background:transparent!important;box-shadow:none!important}
-.langs button{border:1px solid var(--line);background:var(--card);color:var(--pa);border-radius:22px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}
-.langs button.on{border-color:var(--g);color:var(--bk);background:linear-gradient(180deg,#D9BC7A,#B89B5E);font-weight:500}
+
 .done{text-align:center;padding-top:30px}
 .done .big{font:500 64px "Bodoni Moda",serif;color:var(--g2)}
 .foot{margin-top:40px;text-align:center;color:var(--mu);font-size:12px}
@@ -56,8 +67,10 @@ font[style]{background:transparent!important;box-shadow:none!important}
 </head>
 <body>
 <main>
-  <div class="langs" id="langs" role="group" aria-label="Idioma / Language"></div>
-  <div class="world"><span aria-hidden="true">🌐</span><select id="world" aria-label="Other languages"></select></div>
+  <div class="lbar"><button type="button" class="lbtn notranslate" translate="no" id="lbtn" aria-haspopup="dialog">🌐 <b id="lcode">ES</b> ▾</button></div>
+  <div class="lmodal hidden" id="lmodal" role="dialog" aria-modal="true" aria-label="Language"><div class="lbox notranslate" translate="no">
+    <div class="lhead"><input id="lsearch" type="search" autocomplete="off" placeholder="Idioma · Language · Langue · Sprache · 语言 · لغة"><button type="button" id="lclose" aria-label="Cerrar / Close">✕</button></div>
+    <div class="llist" id="llist"></div></div></div>
   <div id="gte" style="display:none"></div>
   <div class="top"><div><div class="sig notranslate" translate="no">Dr. Ricardo <i>Celle</i></div><div class="caps" data-t="brand"></div></div>
     <select class="lang" id="lang" aria-label="Idioma" style="display:none"><option value="es">ES</option><option value="en">EN</option><option value="pt">PT</option><option value="ru">RU</option><option value="it">IT</option><option value="fr">FR</option><option value="de">DE</option></select></div>
@@ -125,14 +138,34 @@ font[style]{background:transparent!important;box-shadow:none!important}
     const sc = document.createElement('script'); sc.src = 'https://translate.google.com/translate_a/element.js?cb=rcGT'; document.head.appendChild(sc);
   });
   const setCookie = (v) => { const d = location.hostname.replace(/^www\./, ''); for (const dom of ['', `;domain=.${d}`]) document.cookie = `googtrans=${v};path=/${dom}${v ? '' : ';expires=Thu, 01 Jan 1970 00:00:00 GMT'}`; };
+  const enName = (c) => { const b = BCP[c] || c; try { return new Intl.DisplayNames(['en'], { type: 'language' }).of(b) || c; } catch { return c; } };
+  const esName = (c) => { const b = BCP[c] || c; try { return new Intl.DisplayNames(['es'], { type: 'language' }).of(b) || c; } catch { return c; } };
+  const ALL = [...NAMES.map(([c, n]) => ({ c, n, main: true })), ...WORLD_LIST.map(([c, n]) => ({ c, n, main: false }))].map((x) => ({ ...x, en: enName(x.c), es: esName(x.c), ab: x.c.split('-')[0].toUpperCase() }));
+  const norm = (t) => String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const SEP = { es: ['Principales', 'Todos los idiomas'], en: ['Main', 'All languages'], de: ['Hauptsprachen', 'Alle Sprachen'], it: ['Principali', 'Tutte le lingue'], fr: ['Principales', 'Toutes les langues'], pt: ['Principais', 'Todos os idiomas'], ru: ['Основные', 'Все языки'] };
+  const renderList = (q) => {
+    const cur = cookieLang || lang; const k = norm(q.trim());
+    const hit = (x) => !k || [x.n, x.en, x.es, x.c].some((v) => norm(v).includes(k));
+    const row = (x) => `<button type="button" data-pick="${x.c}" class="${x.c === cur ? 'on' : ''}"><span>${x.n}</span><small>${x.n !== x.en ? `${x.en} · ` : ''}${x.ab}</small></button>`;
+    const main = ALL.filter((x) => x.main && hit(x)); const rest = ALL.filter((x) => !x.main && hit(x)); const sp = SEP[lang] || SEP.en;
+    $('#llist').innerHTML = (main.length ? `<div class="sep">${sp[0]}</div>${main.map(row).join('')}` : '') + (rest.length ? `<div class="sep">${sp[1]}</div>${rest.map(row).join('')}` : '') || '<div class="sep">—</div>';
+    document.querySelectorAll('[data-pick]').forEach((b) => { b.onclick = () => choose(b.dataset.pick); });
+  };
+  const openPicker = () => { $('#lmodal').classList.remove('hidden'); $('#lsearch').value = ''; renderList(''); setTimeout(() => $('#lsearch').focus(), 50); };
+  const closePicker = () => { $('#lmodal').classList.add('hidden'); };
+  const choose = (c) => {
+    closePicker();
+    if (T[c]) { if (cookieLang) { setCookie(''); const u = new URL(location.href); u.searchParams.set('lang', c); u.searchParams.delete('tl'); location.href = u.toString(); return; } lang = c; paint(); return; }
+    pickWorld(c);
+  };
+  $('#lbtn').onclick = openPicker; $('#lclose').onclick = closePicker;
+  $('#lmodal').onclick = (e) => { if (e.target.id === 'lmodal') closePicker(); };
+  $('#lsearch').oninput = (e) => renderList(e.target.value);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closePicker(); });
   const pickWorld = (code) => { setCookie(`/en/${code}`); const u = new URL(location.href); u.searchParams.set('lang', 'en'); u.searchParams.set('tl', code); location.href = u.toString(); };
   const paint = () => {
     const t = T[lang]; document.documentElement.lang = lang; $('#lang').value = lang;
-    $('#langs').innerHTML = NAMES.map(([k, n]) => `<button type="button" data-lg="${k}" class="notranslate ${k === lang && !cookieLang ? 'on' : ''}" lang="${k}" translate="no">${n}</button>`).join('');
-    document.querySelectorAll('[data-lg]').forEach((b) => { b.onclick = () => { if (cookieLang) { setCookie(''); const u = new URL(location.href); u.searchParams.set('lang', b.dataset.lg); u.searchParams.delete('tl'); location.href = u.toString(); return; } lang = b.dataset.lg; paint(); }; });
-    $('#world').innerHTML = `<option value="">${OTHER[lang] || OTHER.en}</option>${WORLD_LIST.map(([c, n]) => `<option value="${c}" ${c === cookieLang ? 'selected' : ''}>${n}</option>`).join('')}`;
-    $('#world').classList.add('notranslate'); $('#world').setAttribute('translate', 'no');
-    $('#world').onchange = (e) => { if (e.target.value) pickWorld(e.target.value); };
+    $('#lcode').textContent = (cookieLang || lang).split('-')[0].toUpperCase();
     document.querySelectorAll('[data-t]').forEach((el) => { const v = t[el.dataset.t]; if (typeof v === 'string') el.textContent = v; });
     $('#text').placeholder = t.textPh;
     $('#stars').innerHTML = [1, 2, 3, 4, 5].map((n) => `<button type="button" role="radio" aria-checked="${n === stars}" aria-label="${n} – ${t.stars[n - 1]}" data-s="${n}" class="${n <= stars ? 'on' : ''}">★</button>`).join('');
