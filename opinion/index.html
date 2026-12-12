@@ -40,6 +40,9 @@ textarea.in{min-height:130px;resize:vertical}
 .err{color:var(--red);font-size:14px;min-height:20px;margin-top:8px}
 details{margin-top:16px;color:var(--mu);font-size:13px}summary{cursor:pointer;color:var(--g)}
 .hidden{display:none}
+.langs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:22px 0 0}
+.langs button{border:1px solid var(--line);background:var(--card);color:var(--pa);border-radius:22px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}
+.langs button.on{border-color:var(--g);color:var(--bk);background:linear-gradient(180deg,#D9BC7A,#B89B5E);font-weight:500}
 .done{text-align:center;padding-top:30px}
 .done .big{font:500 64px "Bodoni Moda",serif;color:var(--g2)}
 .foot{margin-top:40px;text-align:center;color:var(--mu);font-size:12px}
@@ -49,8 +52,9 @@ details{margin-top:16px;color:var(--mu);font-size:13px}summary{cursor:pointer;co
 <body>
 <main>
   <div class="top"><div><div class="sig">Dr. Ricardo <i>Celle</i></div><div class="caps" data-t="brand"></div></div>
-    <select class="lang" id="lang" aria-label="Idioma"><option value="es">ES</option><option value="en">EN</option><option value="pt">PT</option><option value="ru">RU</option><option value="it">IT</option><option value="fr">FR</option><option value="de">DE</option></select></div>
+    <select class="lang" id="lang" aria-label="Idioma" style="display:none"><option value="es">ES</option><option value="en">EN</option><option value="pt">PT</option><option value="ru">RU</option><option value="it">IT</option><option value="fr">FR</option><option value="de">DE</option></select></div>
 
+  <div class="langs" id="langs" role="group" aria-label="Idioma / Language"></div>
   <form id="f" novalidate>
     <h1><span data-t="h1a"></span><i data-t="h1b"></i></h1>
     <p class="lead" data-t="lead"></p>
@@ -100,8 +104,11 @@ details{margin-top:16px;color:var(--mu);font-size:13px}summary{cursor:pointer;co
   const qs = new URLSearchParams(location.search);
   let lang = qs.get('lang') || (navigator.language || 'es').slice(0, 2); if (!T[lang]) lang = 'es';
   let stars = 0; let treat = ''; let googleUrl = '';
+  const NAMES = [['es', 'Español'], ['en', 'English'], ['de', 'Deutsch'], ['it', 'Italiano'], ['fr', 'Français'], ['pt', 'Português'], ['ru', 'Русский']];
   const paint = () => {
     const t = T[lang]; document.documentElement.lang = lang; $('#lang').value = lang;
+    $('#langs').innerHTML = NAMES.map(([k, n]) => `<button type="button" data-lg="${k}" class="${k === lang ? 'on' : ''}" lang="${k}">${n}</button>`).join('');
+    document.querySelectorAll('[data-lg]').forEach((b) => { b.onclick = () => { lang = b.dataset.lg; paint(); }; });
     document.querySelectorAll('[data-t]').forEach((el) => { const v = t[el.dataset.t]; if (typeof v === 'string') el.textContent = v; });
     $('#text').placeholder = t.textPh;
     $('#stars').innerHTML = [1, 2, 3, 4, 5].map((n) => `<button type="button" role="radio" aria-checked="${n === stars}" aria-label="${n} – ${t.stars[n - 1]}" data-s="${n}" class="${n <= stars ? 'on' : ''}">★</button>`).join('');
